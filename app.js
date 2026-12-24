@@ -175,7 +175,7 @@ function renderPecas(){
         "</select>";
     }
     h += "<div class='peca' data-id='" + p.id + "'>" +
-      "<div class='imgwrap'><img src='assets/prev/" + esc(prevName(p)) + "' alt='" + esc(p.nome) + "' loading='lazy' onerror=\"this.parentElement.style.display='none'\"></div>" +
+      "<div class='imgwrap'><img src='assets/prev/" + esc(prevName(p)) + "' alt='" + esc(p.nome) + "' onerror=\"this.parentElement.style.display='none'\"></div>" +
       "<div class='body'><h3>" + esc(p.nome) + "</h3>" +
       "<div class='chips'>" + chips + "</div>" +
       vars +
