@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STUDIO · Dr. José Linhares — MFC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0F1D3A; --navy2:#284273; --gold:#9A7B4F; --gray:#6B7280;
+  --paper:#F6F2E9; --ink:#1E2532; --card:#FFFFFF; --line:#E5DFD0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:"Manrope",system-ui,sans-serif;line-height:1.55;font-size:15px}
+h1,h2,h3,.serif{font-family:"Lora",Georgia,serif}
+button{font-family:inherit;cursor:pointer}
+a{color:var(--navy2)}
+
+/* ---------- header ---------- */
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:40;box-shadow:0 2px 14px rgba(15,29,58,.25)}
+.hdr{max-width:1180px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px}
+.hdr img{height:44px}
+.hdr .tit{line-height:1.15}
+.hdr .tit b{font-family:"Lora",serif;font-weight:600;font-size:17px;letter-spacing:.02em}
+.hdr .tit span{display:block;font-size:10.5px;color:#C9BFA8;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+nav{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap}
+nav button{background:none;border:0;color:#B9C2D8;font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:9px 11px;border-radius:7px;transition:.15s}
+nav button:hover{color:#fff;background:rgba(255,255,255,.07)}
+nav button.on{color:var(--navy);background:var(--gold)}
+@media(max-width:760px){nav{margin:8px 0 4px;width:100%;overflow-x:auto;white-space:nowrap}.hdr{flex-wrap:wrap}}
+
+/* ---------- layout ---------- */
+main{max-width:1180px;margin:0 auto;padding:26px 18px 60px}
+.sec{display:none}
+.sec.on{display:block}
+.kicker{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+h2.big{font-size:27px;font-weight:600;color:var(--navy);margin:4px 0 6px}
+.lead{color:var(--gray);max-width:70ch;margin-bottom:22px}
+.rule{height:1px;background:linear-gradient(90deg,var(--gold),transparent);width:64px;margin:14px 0 18px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.g3{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 1px 3px rgba(15,29,58,.05)}
+.card h3{font-size:17px;color:var(--navy);margin-bottom:8px;font-weight:600}
+.small{font-size:12.5px;color:var(--gray)}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:12px}
+
+/* ---------- peças ---------- */
+.pecas{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
+.peca{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 1px 4px rgba(15,29,58,.06);display:flex;flex-direction:column}
+.peca .imgwrap{background:#fff;border-bottom:1px solid var(--line);padding:10px;display:flex;justify-content:center}
+.peca .imgwrap img{max-width:100%;max-height:210px;border-radius:3px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.peca .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.peca h3{font-size:16.5px;color:var(--navy)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:10.5px;font-weight:700;letter-spacing:.04em;background:var(--paper);border:1px solid var(--line);color:var(--navy2);padding:3px 8px;border-radius:20px}
+.chip.g{background:var(--navy);color:#E8D9B5;border-color:var(--navy)}
+.det{font-size:13px}
+.det summary{cursor:pointer;font-weight:700;color:var(--navy2);font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;padding:4px 0}
+.det ol{margin:8px 0 2px 18px;font-size:13px;color:var(--ink)}
+.det li{margin-bottom:4px}
+.aviso{font-size:12px;color:#8A5A2B;background:#FBF3E4;border:1px solid #EAD9B8;border-radius:8px;padding:7px 9px;margin-top:6px}
+.btns{display:flex;gap:8px;margin-top:auto;padding-top:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--navy);background:var(--navy);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:.03em;padding:9px 13px;border-radius:9px;transition:.15s}
+.btn:hover{background:var(--navy2);border-color:var(--navy2)}
+.btn.ghost{background:#fff;color:var(--navy);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.variants{display:flex;gap:6px;flex-wrap:wrap}
+.variants button{font-size:11.5px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--gray);padding:5px 10px;border-radius:20px}
+.variants button.on{border-color:var(--gold);color:var(--gold);background:#FBF6EC}
+
+/* ---------- impressão ---------- */
+.motor{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:16px}
+.dot{width:10px;height:10px;border-radius:50%;background:#9aa4b5;flex:none}
+.dot.ok{background:#2E7D4F;box-shadow:0 0 0 4px rgba(46,125,79,.15)}
+.dot.no{background:#B0472F;box-shadow:0 0 0 4px rgba(176,71,47,.12)}
+form.imprime{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));align-items:end}
+label{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);margin-bottom:5px}
+select,input[type=number]{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:9px;background:#fff;font:inherit;color:var(--ink)}
+select:focus,input:focus{outline:2px solid rgba(154,123,79,.35);border-color:var(--gold)}
+.result{font-family:"IBM Plex Mono",monospace;font-size:12px;background:#101827;color:#D7E0EF;border-radius:10px;padding:12px 14px;white-space:pre-wrap;max-height:220px;overflow:auto;display:none;margin-top:12px}
+
+/* ---------- digital ---------- */
+.msg{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;position:relative}
+.msg b{color:var(--navy)}
+.msg .txt{white-space:pre-wrap;font-size:13.5px;margin-top:6px}
+.msg .copy{position:absolute;top:10px;right:10px}
+.checklist li{list-style:none;padding-left:26px;position:relative;margin-bottom:9px;font-size:14px}
+.checklist li::before{content:"";position:absolute;left:0;top:2px;width:15px;height:15px;border:1.5px solid var(--gold);border-radius:4px}
+.checklist li.done::before{background:var(--gold)}
+.checklist li.done{color:var(--gray);text-decoration:line-through}
+.checklist li{cursor:pointer}
+
+/* ---------- acervo ---------- */
+.gal{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px;border:1px solid var(--line);cursor:zoom-in;background:#fff}
+.gal .logo img{aspect-ratio:auto;max-height:150px;object-fit:contain;padding:8px}
+#light{display:none;position:fixed;inset:0;background:rgba(10,15,25,.9);z-index:90;align-items:center;justify-content:center;cursor:zoom-out}
+#light img{max-width:92vw;max-height:88vh;border-radius:8px}
+
+/* ---------- marca ---------- */
+table.mat{width:100%;border-collapse:collapse;font-size:13px}
+table.mat th{background:var(--navy);color:#E8D9B5;font-size:11px;letter-spacing:.08em;text-transform:uppercase;text-align:left;padding:9px 10px}
+table.mat td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top}
+table.mat tr:nth-child(even) td{background:#FBF8F1}
+.logo-strip{display:flex;gap:14px;flex-wrap:wrap;margin:14px 0 4px}
+.logo-strip figure{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;width:170px;text-align:center}
+.logo-strip figure.dark{background:var(--navy)}
+.logo-strip img{max-width:90px;margin:0 auto 6px;display:block}
+.logo-strip figcaption{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--gray)}
+.logo-strip figure.dark figcaption{color:#C9BFA8}
+
+footer{background:var(--navy);color:#8f9ab5;font-size:11.5px;padding:18px;text-align:center;letter-spacing:.03em}
+footer .selo{color:#D8CDB4;font-size:11px;letter-spacing:.05em;margin-bottom:6px}
+footer b{color:#C9BFA8}
+</style>
+</head>
+<body>
+<header>
+  <div class="hdr">
+    <img src="assets/logos/jl_linha_dourada.png" alt="JL">
+    <div class="tit"><b>STUDIO</b><span>Dr. José Linhares · MFC</span></div>
+    <nav id="nav"></nav>
+  </div>
+</header>
+
+<main id="main"></main>
+
+<footer>
+  <div class="selo">Dr. José Dias Linhares Júnior · MÉDICO · CRM-RS 49835 · Medicina de Família e Comunidade · RQE 41886</div>
+  <div id="foot-motor">MOTOR DE IMPRESSÃO: verificando…</div>
+  <div class="small" style="margin-top:6px;color:#6a7694">CFM 2.454/2026 · sem promessa de resultado · padrão de entrega 9.9/10 · mandado: “apenas imprimir e desfilar”</div>
+</footer>
+
+<div id="light" onclick="this.style.display='none'"><img alt=""></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
